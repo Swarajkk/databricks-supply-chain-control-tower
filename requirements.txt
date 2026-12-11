@@ -1,0 +1,26 @@
+
+# Core data engineering
+pandas
+numpy
+pyarrow
+
+# Database connectivity
+sqlalchemy
+psycopg[binary]
+pymysql
+pymongo
+
+# API integration
+requests
+httpx
+
+# AWS integration
+boto3
+
+# Configuration
+pyyaml
+python-dotenv
+
+# Data validation and testing
+pydantic
+pytest

@@ -1,0 +1,97 @@
+
+project:
+  name: intelligent_supply_chain_control_tower
+  source_registry_version: "1.0"
+
+source_systems:
+
+  postgresql:
+    enabled: true
+    source_type: relational_database
+    extraction_modes:
+      - full
+      - incremental
+    ingestion_method: sqlalchemy
+    data_format: tabular
+
+  mysql:
+    enabled: true
+    source_type: relational_database
+    extraction_modes:
+      - full
+      - incremental
+    ingestion_method: sqlalchemy
+    data_format: tabular
+
+  mongodb:
+    enabled: true
+    source_type: nosql_database
+    extraction_modes:
+      - full
+      - incremental
+    ingestion_method: pymongo
+    data_format: json
+
+  dynamodb:
+    enabled: false
+    source_type: aws_nosql_database
+    extraction_modes:
+      - full
+      - incremental
+    ingestion_method: boto3
+    data_format: json
+
+  rest_api:
+    enabled: true
+    source_type: api
+    extraction_modes:
+      - full
+      - incremental
+    ingestion_method: http
+    pagination_enabled: true
+    retry_enabled: true
+
+  file_sources:
+    enabled: true
+    supported_formats:
+      - csv
+      - json
+      - jsonl
+      - parquet
+      - avro
+      - xml
+
+  kafka:
+    enabled: true
+    source_type: event_stream
+    ingestion_method: spark_structured_streaming
+    delivery_mode: streaming
+
+  aws_s3:
+    enabled: false
+    source_type: object_storage
+    ingestion_method: boto3
+    storage_format: object
+
+  aws_kinesis:
+    enabled: false
+    source_type: event_stream
+    ingestion_method: boto3
+    delivery_mode: streaming
+
+  aws_sqs:
+    enabled: false
+    source_type: message_queue
+    ingestion_method: boto3
+    delivery_mode: micro_batch
+
+security:
+  credentials_source: environment_or_secret_manager
+  store_credentials_in_config: false
+
+ingestion_defaults:
+  batch_size: 10000
+  retry_attempts: 3
+  retry_backoff_seconds: 5
+  watermark_column: updated_at
+  timezone: UTC

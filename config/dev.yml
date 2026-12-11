@@ -1,0 +1,30 @@
+
+project:
+  name: intelligent_supply_chain_control_tower
+  environment: dev
+
+databricks:
+  catalog: workspace
+  schema: supply_chain_dev
+
+storage:
+  mode: managed
+  format: delta
+
+ingestion:
+  batch_enabled: true
+  incremental_enabled: true
+  streaming_enabled: false
+
+data_quality:
+  schema_validation_enabled: true
+  duplicate_check_enabled: true
+  quarantine_enabled: true
+
+processing:
+  timezone: UTC
+  date_format: yyyy-MM-dd
+  timestamp_format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+
+logging:
+  level: INFO

@@ -1,0 +1,73 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Conda
+.conda/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# AWS credentials
+.aws/
+**/aws_credentials
+**/credentials.json
+
+# Local datasets
+data/raw/*
+data/generated/*
+!data/raw/.gitkeep
+!data/generated/.gitkeep
+
+# Local temporary files
+*.tmp
+*.log
+logs/
+temp/
+tmp/
+
+# Spark and streaming checkpoints
+checkpoints/
+checkpoint/
+spark-warehouse/
+metastore_db/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Build and distribution
+*.whl
+*.tar.gz
